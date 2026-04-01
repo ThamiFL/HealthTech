@@ -1,7 +1,7 @@
 const sqlite3 = require("sqlite3");
 const { open } = require("sqlite");
 
-const criarBanco = async () => {
+const criarTabela = async () => {
   const db = await open({
     filename: "./database.db",
     driver: sqlite3.Database,
@@ -20,7 +20,7 @@ const criarBanco = async () => {
     dia_visita TEXT,
     status_visita TEXT DEFAULT 'Visita Pendente'
      
-)`);
+);`);
 
   console.log("Tabela de pacientes pronta!");
 
@@ -58,6 +58,13 @@ WHERE dia_visita = 'Quinta a sexta'
 `);
 
   console.log("Dia de visita feito!");
+
+  //---------------
+  console.log("Tabela Final");
+  const tabelaFinal = await db.all(`SELECT * FROM pacientes`);
+  console.log(tabelaFinal);
+
+  return db;
 };
 
-criarBanco();
+module.exports = { criarTabela };
